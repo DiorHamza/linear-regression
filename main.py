@@ -1,3 +1,5 @@
+import matplotlib.pyplot as plt
+
 points = [
     (1, 8.2),
     (2, 11.1),
@@ -41,5 +43,15 @@ def grid_search():
     return optimal_m, optimal_k
 
 
+for axis in points:
+    x, y = axis
+    plt.scatter(x, y)
+
 m, k = grid_search()
-print(m, k)
+
+x = 12  # Testing
+
+pred_y = calculate_y(x, m, k)
+
+plt.plot([0, x], [0, pred_y])
+plt.show()
